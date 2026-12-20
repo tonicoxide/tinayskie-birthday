@@ -214,7 +214,7 @@ body {
 }
 
 
-/*Ppage lipat*/
+/*page lipat*/
 
 #tinay-finder .page {
     display: none;
@@ -222,21 +222,31 @@ body {
 
 #tinay-finder .page.active {
     display: block;
+    animation: fadeIn 0.5s ease-in-out;
 }
 
-#tinay-finder .back {
-    display: block;
-    position: static;
-    margin: 25px 0 0 auto;
-    background: none;
-    border: none;
-    color: #888;
-    font-size: 38px;
-    cursor: pointer;
+/* FADE-IN ANIMATION */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
 }
 
-#tinay-finder .back:hover {
-    color: #333;
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #tinay-finder .page.active {
+        animation: none;
+    }
 }
 
 
@@ -305,6 +315,24 @@ body {
     border-radius: 8px;
 }
 
+/* BONUS VIDEO */
+
+#tinay-finder .video-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 8px;
+    background: #ffe4ee;
+    border: 2px dashed #ef9bbd;
+    border-radius: 10px;
+}
+
+#tinay-finder .video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
 
 /*BIRTHDAY CAKE IMAGE*/
 
@@ -316,6 +344,22 @@ body {
     border-radius: 10px;
 }
 
+/* BACK BUTTON */
+
+#tinay-finder .back {
+    display: block;
+    margin: 25px 0 0 auto;
+    padding: 0;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+#tinay-finder .back:hover {
+    color: #333;
+}
 
 /* buttons */
 
@@ -603,15 +647,13 @@ happiest birthday!! i love you : ) ♡
             type="button"
             data-page="tinay-hbd"
             aria-label="Back to HBD">
-        ›
+        ‹
     </button>
 
 </section>
 
 
-<!-- =====================================
-     FAVORITE PICTURES
-===================================== -->
+<!--FAVORITE PICTURES-->
 
 <section class="page" id="tinay-pics">
 
@@ -677,18 +719,19 @@ happiest birthday!! i love you : ) ♡
 
     </div>
 
-    <button class="back"
-            type="button"
-            data-page="tinay-home"
-            aria-label="Back to Recent">
-        ‹
-    </button>
-
     <p class="center">
-        the best on top yes haha miss u ! (ndi ko mahanap yung kagat pisngi :( )
-        <br><br>
-        ♡ ♡ ♡
+    the best on top yes haha miss u !
+    (ndi ko mahanap yung kagat pisngi :( )
+    <br><br>
+    ♡ ♡ ♡
     </p>
+
+    <button class="back"
+        type="button"
+        data-page="tinay-home"
+        aria-label="Back to Recent">
+         ‹
+    </button>
 
 </section>
 
@@ -837,13 +880,27 @@ happiest birthday!! i love you : ) ♡
 
         <br><br>
 
-        happy birthday!
-
-        <br><br>
-
-        with love, always. ♡
+        <strong>AKO NALANG</strong>
 
     </div>
+
+    <!-- SURPRISE VIDEO -->
+
+    <div class="video-container">
+
+        <video controls playsinline preload="metadata">
+            <source src="videos/hbd.mp4" type="video/mp4">
+
+            Your browser does not support video playback.
+        </video>
+
+    </div>
+
+    <p class="center">
+        happiest birthday!
+        <br><br>
+        with love, always. ♡
+    </p>
 
     <button class="back"
             type="button"
@@ -876,16 +933,25 @@ happiest birthday!! i love you : ) ♡
     // Function responsible for switching pages
     function openPage(id) {
 
-        pages.forEach(function (page) {
+    // Find all videos inside our website
+    const videos = root.querySelectorAll("video");
 
-            page.classList.toggle(
-                "active",
-                page.id === id
-            );
+    // Pause videos before switching pages
+    videos.forEach(function(video) {
+        video.pause();
+    });
 
-        });
+    // Switch to the selected page
+    pages.forEach(function(page) {
 
-    }
+        page.classList.toggle(
+            "active",
+            page.id === id
+        );
+
+    });
+
+}
 
 
     // Find all buttons with a data-page attribute
