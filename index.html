@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>happiest birthday, tinay ko !</title>
+
+<style>
+
+/*MAIN WEBSITE*/
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #eeeeee;
+}
+
+#tinay-finder {
+    font-family: Arial, sans-serif;
+    color: #111;
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+#tinay-finder * {
+    box-sizing: border-box;
+}
+
+
+/*FINDER WINDOW*/
+
+#tinay-finder .window {
+    display: flex;
+    min-height: 470px;
+    background: white;
+    box-shadow: 0 0 12px #0003;
+    border: 1px solid #ddd;
+}
+
+
+/*SIDEBAR*/
+
+#tinay-finder .sidebar {
+    width: 30%;
+    min-width: 100px;
+    background: #f0f0f2;
+    padding: 14px 10px;
+}
+
+#tinay-finder .dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+#tinay-finder .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+#tinay-finder .red {
+    background: #ff6058;
+}
+
+#tinay-finder .yellow {
+    background: #ffbd2e;
+}
+
+#tinay-finder .green {
+    background: #28c840;
+}
+
+#tinay-finder .side-title {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 14px 0 7px;
+}
+
+#tinay-finder .side-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    padding: 7px 3px;
+    color: #222;
+}
+
+#tinay-finder .side-icon {
+    color: #83b9f9;
+    font-size: 17px;
+}
+
+
+/*MAIN CONTENT*/
+
+#tinay-finder .main {
+    width: 70%;
+    padding: 20px 15px;
+    position: relative;
+    min-height: 470px;
+    min-width: 0;
+}
+
+#tinay-finder .top-icons {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    font-size: 14px;
+    color: #888;
+}
+
+#tinay-finder .location {
+    font-size: 12px;
+    color: #999;
+    margin-top: 15px;
+}
+
+#tinay-finder h2 {
+    font-size: 21px;
+    margin: 3px 0 20px;
+    color: #000;
+}
+
+
+/*FOLDER GRID*/
+
+#tinay-finder .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
+}
+
+#tinay-finder .file {
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    min-width: 0;
+}
+
+#tinay-finder .file:hover {
+    opacity: 0.75;
+}
+
+
+/*FOLDER DESIGN*/
+
+#tinay-finder .folder {
+    background: #ffd18a;
+    height: 58px;
+    width: 80%;
+    max-width: 85px;
+    margin: 8px auto 12px;
+    border-radius: 7px;
+    position: relative;
+    box-shadow: inset 0 6px #f1ae50;
+}
+
+#tinay-finder .folder::before {
+    content: "";
+    position: absolute;
+    width: 42%;
+    height: 12px;
+    background: #f1ae50;
+    top: -6px;
+    left: 0;
+    border-radius: 7px 7px 0 0;
+}
+
+#tinay-finder .filename {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/*DOCUMENT ICON*/
+
+#tinay-finder .document {
+    width: 45px;
+    height: 60px;
+    border: 1.5px solid #333;
+    margin: 8px auto 17px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 8px,
+        #555 9px,
+        white 10px
+    );
+
+    position: relative;
+}
+
+#tinay-finder .document::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -1px;
+    width: 13px;
+    height: 13px;
+    background: white;
+    border-left: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+
+/*Ppage lipat*/
+
+#tinay-finder .page {
+    display: none;
+}
+
+#tinay-finder .page.active {
+    display: block;
+}
+
+#tinay-finder .back {
+    display: block;
+    position: static;
+    margin: 25px 0 0 auto;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+#tinay-finder .back:hover {
+    color: #333;
+}
+
+
+/*letter*/
+
+#tinay-finder .letter {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-bottom: 20px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+#tinay-finder .letter-title {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+
+/*TEXT STYLES*/
+
+#tinay-finder .center {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#tinay-finder .note {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-bottom: 20px;
+}
+
+
+/*PHOTO GALLERY*/
+
+#tinay-finder .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#tinay-finder .photo {
+    background: #ffe4ee;
+    border: 2px dashed #ef9bbd;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #a85d7d;
+    font-size: 12px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+#tinay-finder .photo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+
+/*BIRTHDAY CAKE IMAGE*/
+
+#tinay-finder .cake-image {
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+
+/* buttons */
+
+#tinay-finder button:focus-visible {
+    outline: 3px solid #327ee8;
+    outline-offset: 3px;
+}
+
+
+/*adjust ewan*/
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 6px;
+    }
+
+    #tinay-finder {
+        margin: 10px auto;
+    }
+
+    #tinay-finder .sidebar {
+        width: 31%;
+        min-width: 0;
+        padding: 10px 5px;
+    }
+
+    #tinay-finder .main {
+        width: 69%;
+        padding: 15px 10px;
+    }
+
+    #tinay-finder .side-item {
+        font-size: 10px;
+        gap: 3px;
+    }
+
+    #tinay-finder .side-icon {
+        font-size: 13px;
+    }
+
+    #tinay-finder .side-title {
+        font-size: 11px;
+    }
+
+    #tinay-finder .grid {
+        gap: 17px 6px;
+    }
+
+    #tinay-finder .folder {
+        height: 42px;
+    }
+
+    #tinay-finder .filename {
+        font-size: 10px;
+    }
+
+    #tinay-finder h2 {
+        font-size: 18px;
+    }
+
+    #tinay-finder .gallery {
+        gap: 6px;
+    }
+
+    #tinay-finder .photo {
+        padding: 4px;
+    }
+
+    #tinay-finder .photo img {
+        height: 100px;
+    }
+
+    #tinay-finder .letter {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div id="tinay-finder">
+
+<div class="window">
+
+
+<!--LEFT SIDEBAR-->
+
+<aside class="sidebar">
+
+    <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+    </div>
+
+    <div class="side-title">Favorites</div>
+
+    <div class="side-item">
+        <span class="side-icon">◎</span>
+        Airdrop
+    </div>
+
+    <div class="side-item">
+        <span class="side-icon">◷</span>
+        Recents
+    </div>
+
+    <div class="side-item">
+        <span class="side-icon">▤</span>
+        Documents
+    </div>
+
+    <div class="side-item">
+        <span class="side-icon">☁</span>
+        iCloud
+    </div>
+
+    <div class="side-item">
+        <span class="side-icon">◧</span>
+        Books
+    </div>
+
+    <br>
+
+    <div class="side-title">iCloud</div>
+
+    <div class="side-item">
+        <span class="side-icon">↓</span>
+        Downloads
+    </div>
+
+    <div class="side-item">
+        <span class="side-icon">♫</span>
+        Music
+    </div>
+
+    <div class="side-item">
+        <span class="side-icon">◉</span>
+        Safari
+    </div>
+
+</aside>
+
+
+<!--MAIN CONTENT-->
+
+<main class="main">
+
+<div class="top-icons">☰ ✉</div>
+
+
+<!--HOME PAGE-->
+
+<section class="page active" id="tinay-home">
+
+    <div class="location">nets</div>
+
+    <h2>Recent</h2>
+
+    <div class="grid">
+
+        <button class="file"
+                type="button"
+                data-page="tinay-hbd">
+
+            <div class="folder"></div>
+            <div class="filename">hbd</div>
+
+        </button>
+
+
+        <button class="file"
+                type="button"
+                data-page="tinay-pics">
+
+            <div class="folder"></div>
+            <div class="filename">fav pics</div>
+
+        </button>
+
+
+        <button class="file"
+                type="button"
+                data-page="tinay-cake">
+
+            <div class="folder"></div>
+            <div class="filename">blow ur cake</div>
+
+        </button>
+
+
+        <button class="file"
+                type="button"
+                data-page="tinay-cortis">
+
+            <div class="folder"></div>
+            <div class="filename">cortis</div>
+
+        </button>
+
+
+        <button class="file"
+                type="button"
+                data-page="tinay-bonus">
+
+            <div class="folder"></div>
+            <div class="filename">bonus</div>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!--HBD FOLDER-->
+
+<section class="page" id="tinay-hbd">
+
+    <div class="location">nets</div>
+
+    <h2>&gt;&gt; hbd</h2>
+
+    <button class="file"
+            type="button"
+            data-page="tinay-letter">
+
+        <div class="document"></div>
+
+        <div class="filename">
+            bday message
+        </div>
+
+    </button>
+
+    <button class="back"
+            type="button"
+            data-page="tinay-home"
+            aria-label="Back to Recent">
+        ‹
+    </button>
+
+</section>
+
+
+<!--letter-->
+
+<section class="page" id="tinay-letter">
+
+    <div class="location">nets</div>
+
+    <div class="letter-title">
+        <u>hbd</u> &gt;&gt; <b>bday message</b>
+    </div>
+
+    <div class="letter">
+happiest birthday, tinay ko. sinadya kong magpa-late ng bati (wow, pa-main character) kasi ano, hindi ko ’to nasimulan kasi busy ako lagi kakalaro ahahahaha. ayun lang pinaggagawa ko ngayong bakasyon. this will not be that long, baka maurat ka sa akin. i actually don't know if you still want to hear from me, pero why not try? you're still my bestest friend after all. sa perspective ko 😄
+
+na-realize ko lang, ito yung first birthday mo na mace-celebrate nating dalawa after natin mag-reconcile, kaya i don't want to waste this time. pangit nga lang na may nangyari pa before your birthday, but i want to separate that first. ikaw unang pumasok sa isip ko nung sinisifra ko yung worship namin mamaya. ewan ko, kasi bukod sa b.a., isa ka rin sa mga pinapahalagahan ko nang sobra. from the moment we ran for the ssg at the same time, mga junior high moments natin w rianetsabpeytina, yung pagbisita natin sa malinta nung shs na tayo. lahat ng yon, tinetreasure ko at hindi ko pa rin nakakalimutan. you've been so special to me, tinay.
+
+thank you for being my emcee nung debut ko, kayo ni ate faith. thank you for stepping up because you guys knew na ako lang din nag-ayos non. wala akong ibang malalapitan kundi kayo lang. sobrang dami kong kailangang ihingi ng tawad, pero mas marami pa rin yung gusto kong ipagpasalamat.
+
+i don't know if you heard anything from other people about me. i'm not asking you to believe in me nor not to believe them. alam ko rin na naipon na yung disappointments mo sa akin, lalo't yung pinagkatiwala mo sa akin na kaibigan mo, nasaktan ko. sinaktan ko. ang sa akin lang, ay sana huwag mo akong sukuan. i will change myself. i will redeem myself. for you, for everyone that i've hurt, and most especially for myself. 
+
+aminado ako, i don't even know who i am anymore. hindi ko alam if ako pa ba yung tonet na nilo-look up ng lahat, pati ng sarili ko. pero i want to hope and to believe na yung tonet you loved, yung tonet na nakilala mo nung junior high pa lang tayo, nandito pa rin. at ibabalik ko yon.
+
+pasensya ka na sa mga rants ko ah, baka dahil din doon pumapangit yung tingin mo sa akin, pero i need to speak up. ginagago na rin ako sa school e (academically). don't worry, nagpapalakas lang din ako. bibigyan ko pa kayong lahat ng proper apology.
+
+machz still updates me about you, so don't worry. i pray na maging maayos na ulit ang lahat, and i'm also praying na sana maging masaya ka sa araw mong ito. hoping din na makapag-church na tayo ulit : )
+
+please be happy always, tinay. nandito lang din ako palagi. hihintayin kita kung kailan ka ulit magiging handa na kausapin ako.
+
+mahal kita, higit pa sa alam mo, tinay. and i'm not doing nor saying this because baka isipin mong ikaw na lang yung natitira (baka lang dumaplis sa isip mo hahaha). i'm doing this because i genuinely care for you. i genuinely care for our friendship, at mahal kita. alam ni Lord yun.
+
+happiest birthday!! i love you : ) ♡
+    </div>
+
+    <button class="back"
+            type="button"
+            data-page="tinay-hbd"
+            aria-label="Back to HBD">
+        ›
+    </button>
+
+</section>
+
+
+<!-- =====================================
+     FAVORITE PICTURES
+===================================== -->
+
+<section class="page" id="tinay-pics">
+
+    <div class="location">nets</div>
+
+    <h2>&gt;&gt; fav pics</h2>
+
+    <p class="center">
+        tinay and tonets ♡
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="images/nunal.jpg"
+                 alt="Memory 1">
+        </div>
+
+        <div class="photo">
+            <img src="images/bangs.jpg"
+                 alt="Memory 2">
+        </div>
+
+        <div class="photo">
+            <img src="images/church.jpg"
+                 alt="Memory 3">
+        </div>
+
+        <div class="photo">
+            <img src="images/cute.jpg"
+                 alt="Memory 4">
+        </div>
+
+        <div class="photo">
+            <img src="images/funny.jpg"
+                 alt="Memory 5">
+        </div>
+
+        <div class="photo">
+            <img src="images/mask.jpg"
+                 alt="Memory 6">
+        </div>
+
+        <div class="photo">
+            <img src="images/milktea.jpg"
+                 alt="Memory 7">
+        </div>
+
+        <div class="photo">
+            <img src="images/cheek heart.jpg"
+                 alt="Memory 8">
+        </div>
+
+        <div class="photo">
+            <img src="images/ulti.jpg"
+                 alt="Memory 9">
+        </div>
+
+        <div class="photo">
+            <img src="images/wink.jpg"
+                 alt="Memory 10">
+        </div>
+
+    </div>
+
+    <button class="back"
+            type="button"
+            data-page="tinay-home"
+            aria-label="Back to Recent">
+        ‹
+    </button>
+
+    <p class="center">
+        the best on top yes haha miss u ! (ndi ko mahanap yung kagat pisngi :( )
+        <br><br>
+        ♡ ♡ ♡
+    </p>
+
+</section>
+
+
+<!--BIRTHDAY CAKE-->
+
+<section class="page" id="tinay-cake">
+
+    <div class="location">nets</div>
+
+    <h2>&gt;&gt; blow ur cake</h2>
+
+    <p class="center">
+        make a wish before you blow!
+    </p>
+
+    <img
+        class="cake-image"
+        src="images/blow ur cake.png"
+        alt="Birthday Cake"
+    >
+
+    <p class="center">
+        happiest birthday, tinay ! ♡
+
+        hati ka na sa cake ni papa HDUHDUU hehe
+    </p>
+
+    <button class="back"
+            type="button"
+            data-page="tinay-home"
+            aria-label="Back to Recent">
+        ‹
+    </button>
+
+</section>
+
+
+<!--CORTIS ALBUM-->
+
+<section class="page" id="tinay-cortis">
+
+    <div class="location">nets</div>
+
+    <h2>&gt;&gt; cortis</h2>
+
+    <p class="center">
+        color outside the lines ♡
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="images/pic1.jpg"
+                 alt="Cortis 1">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic2.jpg"
+                 alt="Cortis 2">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic3.jpg"
+                 alt="Cortis 3">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic4.jpg"
+                 alt="Cortis 4">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic5.jpg"
+                 alt="Cortis 5">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic6.jpg"
+                 alt="Cortis 6">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic7.jpg"
+                 alt="Cortis 7">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic8.jpg"
+                 alt="Cortis 8">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic9.jpg"
+                 alt="Cortis 9">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic10.jpg"
+                 alt="Cortis 10">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic11.jpg"
+                 alt="Cortis 11">
+        </div>
+
+        <div class="photo">
+            <img src="images/pic12.jpg"
+                 alt="Cortis 12">
+        </div>
+
+    </div>
+
+    <p class="center">
+        here's a cortis album for the biggest coer!
+        <br><br>
+        ♡ ♡ ♡
+    </p>
+
+    <button class="back"
+            type="button"
+            data-page="tinay-home"
+            aria-label="Back to Recent">
+        ‹
+    </button>
+
+</section>
+
+
+<!--BONUS-->
+
+<section class="page" id="tinay-bonus">
+
+    <div class="location">nets</div>
+
+    <h2>&gt;&gt; bonus</h2>
+
+    <div class="note">
+
+        konwari magogolat ka ♡
+
+        <br><br>
+
+        tagal magsend ng bebe mo ng video ha naiinis na ako
+
+        <br><br>
+
+        happy birthday!
+
+        <br><br>
+
+        with love, always. ♡
+
+    </div>
+
+    <button class="back"
+            type="button"
+            data-page="tinay-home"
+            aria-label="Back to Recent">
+        ‹
+    </button>
+
+</section>
+
+
+</main>
+</div>
+</div>
+
+
+<!--JAVASCRIPT-->
+
+<script>
+
+(function () {
+
+    // Find the main website container
+    const root = document.getElementById("tinay-finder");
+
+    // Find all website pages
+    const pages = root.querySelectorAll(".page");
+
+
+    // Function responsible for switching pages
+    function openPage(id) {
+
+        pages.forEach(function (page) {
+
+            page.classList.toggle(
+                "active",
+                page.id === id
+            );
+
+        });
+
+    }
+
+
+    // Find all buttons with a data-page attribute
+    const buttons = root.querySelectorAll("[data-page]");
+
+
+    // Add a click event to each navigation button
+    buttons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const destination = button.getAttribute("data-page");
+
+            openPage(destination);
+
+        });
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
